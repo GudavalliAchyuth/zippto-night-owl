@@ -1,0 +1,12 @@
+Category,Count
+Original raw records,340249
+Exact duplicates removed,1133
+Delivered duplicates removed,2413
+Refund duplicates removed,81
+Cancelled duplicates removed,64
+Total duplicates removed,3691
+Test-related records removed,911
+Cleaned delivered records,316981
+Cleaned refund records,10005
+Cleaned cancelled records,8661
+Final transaction count,335647

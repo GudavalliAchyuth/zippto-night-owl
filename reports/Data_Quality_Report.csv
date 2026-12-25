@@ -1,0 +1,13 @@
+Issue,Before,After,Cleaning Method
+Exact duplicates,1133,0,Removed identical records
+Standardized delivered duplicates,2413,0,Removed duplicates after standardization
+Standardized refund duplicates,81,0,Removed duplicate refund transactions
+Standardized cancelled duplicates,64,0,Removed duplicate cancelled transactions
+Test-related records,911,0,Excluded test-related records
+Inconsistent city names,102007,0,Standardized city names
+Distinct city labels,13,4,Mapped city labels to four cities
+UTC timestamps,102224,0,Converted retained timestamps to IST
+Invalid timestamps,0,0,Validated parsed timestamps
+Missing promo codes,280899,259991,Retained missing promotion information
+Missing delivery duration,18921,0,Selected delivered orders and validated durations
+Unmatched refund records,10005,0,Removed refund ID suffix for matching

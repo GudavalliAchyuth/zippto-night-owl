@@ -21,3 +21,5 @@ data/raw/
 .vscode/
 .DS_Store
 Thumbs.db
+
+data/cleaned/

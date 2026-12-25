@@ -1,0 +1,12 @@
+Issue,Count
+Raw order rows,340249
+Exact duplicate rows,1133
+Repeated order IDs,3702
+Missing promo codes,280899
+Missing delivery duration,18921
+Raw city labels,13
+UTC timestamp rows,102224
+Test order rows,917
+Refund rows,10128
+Negative GMV rows,10128
+Cancelled rows,8793
