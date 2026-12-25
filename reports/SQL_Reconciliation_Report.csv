@@ -1,0 +1,25 @@
+Question,Metric,Python_Result,SQL_Result,Difference,Status
+Q1,Total Delivered Orders,316981,316981,0.0,PASS
+Q2,Bengaluru Net GMV,32123771.74,32123771.74,0.0,PASS
+Q2,Mumbai Net GMV,29164027.49,29164027.49,0.0,PASS
+Q2,Gurugram Net GMV,17017372.66,17017372.66,0.0,PASS
+Q2,Hyderabad Net GMV,16815852.52,16815852.52,0.0,PASS
+Q3,Night Order Share,16.89,16.89,0.0,PASS
+Q4,Day AOV,575.3,575.3,0.0,PASS
+Q4,Night AOV,475.08,475.08,0.0,PASS
+Q5,Day On-Time Rate,66.58,66.58,0.0,PASS
+Q5,Night On-Time Rate,80.31,80.31,0.0,PASS
+Q6,Day Contribution per Order,97.17,97.17,0.0,PASS
+Q6,Night Contribution per Order,-21.52,-21.52,0.0,PASS
+Q7,Worst Performing City,Hyderabad,Hyderabad,,PASS
+Q7,Worst City Margin per Order,-52.14,-52.14,0.0,PASS
+Q8,Night Repeat Rate,85.72,85.72,0.0,PASS
+Q9,Day Refund Rate,1.81,1.81,0.0,PASS
+Q9,Night Refund Rate,2.72,2.72,0.0,PASS
+Q10,Exact Duplicates,1133,1133,0.0,PASS
+Q10,Canonical Duplicates,2558,2558,0.0,PASS
+Q10,Total Duplicates Removed,3691,3691,0.0,PASS
+Q11,Raw UTC Records,102224,102224.0,0.0,PASS
+Q12,Control Orders per User,0.6501291742416994,0.650129,-1.7424169940216672e-07,PASS
+Q12,Free Delivery Orders per User,0.74670584889563,0.746706,1.511043700164194e-07,PASS
+Q12,Percentage Lift,14.85,14.85,0.0,PASS

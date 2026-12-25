@@ -1,0 +1,516 @@
+Question,Metric,Answer,Unit,SQL_Query
+Q1,Total Delivered Orders,316981,Orders,"SELECT COUNT(*) AS Total_Delivered_Orders
+FROM orders
+WHERE status = 'DELIVERED'"
+Q2,Bengaluru Net GMV,32123771.74,INR,"SELECT
+    city,
+    COUNT(*) AS Orders,
+    ROUND(SUM(gmv), 2) AS GMV,
+    ROUND(SUM(refund_amount), 2) AS Refunds,
+    ROUND(SUM(gmv - refund_amount), 2) AS Net_GMV
+
+FROM post_launch_orders
+
+GROUP BY city
+
+ORDER BY Net_GMV DESC"
+Q2,Mumbai Net GMV,29164027.49,INR,"SELECT
+    city,
+    COUNT(*) AS Orders,
+    ROUND(SUM(gmv), 2) AS GMV,
+    ROUND(SUM(refund_amount), 2) AS Refunds,
+    ROUND(SUM(gmv - refund_amount), 2) AS Net_GMV
+
+FROM post_launch_orders
+
+GROUP BY city
+
+ORDER BY Net_GMV DESC"
+Q2,Gurugram Net GMV,17017372.66,INR,"SELECT
+    city,
+    COUNT(*) AS Orders,
+    ROUND(SUM(gmv), 2) AS GMV,
+    ROUND(SUM(refund_amount), 2) AS Refunds,
+    ROUND(SUM(gmv - refund_amount), 2) AS Net_GMV
+
+FROM post_launch_orders
+
+GROUP BY city
+
+ORDER BY Net_GMV DESC"
+Q2,Hyderabad Net GMV,16815852.52,INR,"SELECT
+    city,
+    COUNT(*) AS Orders,
+    ROUND(SUM(gmv), 2) AS GMV,
+    ROUND(SUM(refund_amount), 2) AS Refunds,
+    ROUND(SUM(gmv - refund_amount), 2) AS Net_GMV
+
+FROM post_launch_orders
+
+GROUP BY city
+
+ORDER BY Net_GMV DESC"
+Q3,Night Order Share,16.89,%,"SELECT
+    COUNT(*) AS Total_Orders,
+
+    SUM(
+        CASE WHEN hour < 4 THEN 1 ELSE 0 END
+    ) AS Night_Orders,
+
+    ROUND(
+        100.0 * SUM(
+            CASE WHEN hour < 4 THEN 1 ELSE 0 END
+        ) / COUNT(*),
+        2
+    ) AS Night_Order_Share
+
+FROM post_launch_orders"
+Q4,Day Average Order Value,575.3,INR per order,"SELECT
+    hour_band,
+    COUNT(*) AS Orders,
+    ROUND(SUM(gmv), 2) AS GMV,
+    ROUND(AVG(gmv), 2) AS AOV
+
+FROM post_launch_orders
+
+GROUP BY hour_band
+
+ORDER BY hour_band"
+Q4,Night Average Order Value,475.08,INR per order,"SELECT
+    hour_band,
+    COUNT(*) AS Orders,
+    ROUND(SUM(gmv), 2) AS GMV,
+    ROUND(AVG(gmv), 2) AS AOV
+
+FROM post_launch_orders
+
+GROUP BY hour_band
+
+ORDER BY hour_band"
+Q5,Day On-Time Delivery Rate,66.58,%,"SELECT
+    hour_band,
+    COUNT(*) AS Total_Orders,
+
+    SUM(
+        CASE
+            WHEN delivered_minutes <= promised_minutes
+            THEN 1 ELSE 0
+        END
+    ) AS On_Time_Orders,
+
+    ROUND(
+        100.0 * SUM(
+            CASE
+                WHEN delivered_minutes <= promised_minutes
+                THEN 1 ELSE 0
+            END
+        ) / COUNT(*),
+        2
+    ) AS On_Time_Rate
+
+FROM post_launch_orders
+
+GROUP BY hour_band
+
+ORDER BY hour_band"
+Q5,Night On-Time Delivery Rate,80.31,%,"SELECT
+    hour_band,
+    COUNT(*) AS Total_Orders,
+
+    SUM(
+        CASE
+            WHEN delivered_minutes <= promised_minutes
+            THEN 1 ELSE 0
+        END
+    ) AS On_Time_Orders,
+
+    ROUND(
+        100.0 * SUM(
+            CASE
+                WHEN delivered_minutes <= promised_minutes
+                THEN 1 ELSE 0
+            END
+        ) / COUNT(*),
+        2
+    ) AS On_Time_Rate
+
+FROM post_launch_orders
+
+GROUP BY hour_band
+
+ORDER BY hour_band"
+Q6,Day Contribution Margin,97.17,INR per order,"WITH profitability AS (
+
+    SELECT
+        'Day' AS Hour_Band,
+        COUNT(*) AS Orders,
+        SUM(Net_Revenue) AS Net_Revenue,
+        SUM(Variable_Cost) AS Variable_Cost,
+        0 AS Fixed_Cost,
+        SUM(Variable_Contribution) AS Contribution_Margin
+
+    FROM order_economics
+
+    WHERE hour >= 4
+
+    UNION ALL
+
+    SELECT
+        'Night',
+        SUM(Orders),
+        SUM(Net_Revenue),
+        SUM(Variable_Cost),
+        SUM(Fixed_Cost),
+        SUM(Contribution_Margin)
+
+    FROM store_night_economics
+)
+
+SELECT
+    Hour_Band,
+    Orders,
+    ROUND(Net_Revenue, 2) AS Net_Revenue,
+    ROUND(Variable_Cost, 2) AS Variable_Cost,
+    ROUND(Fixed_Cost, 2) AS Fixed_Cost,
+
+    ROUND(
+        Contribution_Margin, 2
+    ) AS Contribution_Margin,
+
+    ROUND(
+        Contribution_Margin / NULLIF(Orders, 0),
+        2
+    ) AS Margin_Per_Order
+
+FROM profitability
+
+ORDER BY Hour_Band"
+Q6,Night Contribution Margin,-21.52,INR per order,"WITH profitability AS (
+
+    SELECT
+        'Day' AS Hour_Band,
+        COUNT(*) AS Orders,
+        SUM(Net_Revenue) AS Net_Revenue,
+        SUM(Variable_Cost) AS Variable_Cost,
+        0 AS Fixed_Cost,
+        SUM(Variable_Contribution) AS Contribution_Margin
+
+    FROM order_economics
+
+    WHERE hour >= 4
+
+    UNION ALL
+
+    SELECT
+        'Night',
+        SUM(Orders),
+        SUM(Net_Revenue),
+        SUM(Variable_Cost),
+        SUM(Fixed_Cost),
+        SUM(Contribution_Margin)
+
+    FROM store_night_economics
+)
+
+SELECT
+    Hour_Band,
+    Orders,
+    ROUND(Net_Revenue, 2) AS Net_Revenue,
+    ROUND(Variable_Cost, 2) AS Variable_Cost,
+    ROUND(Fixed_Cost, 2) AS Fixed_Cost,
+
+    ROUND(
+        Contribution_Margin, 2
+    ) AS Contribution_Margin,
+
+    ROUND(
+        Contribution_Margin / NULLIF(Orders, 0),
+        2
+    ) AS Margin_Per_Order
+
+FROM profitability
+
+ORDER BY Hour_Band"
+Q7,Worst Performing Night City,Hyderabad,City,"SELECT
+    city,
+    SUM(Orders) AS Night_Orders,
+
+    ROUND(
+        SUM(Net_Revenue), 2
+    ) AS Net_Revenue,
+
+    ROUND(
+        SUM(Variable_Cost), 2
+    ) AS Variable_Cost,
+
+    ROUND(
+        SUM(Fixed_Cost), 2
+    ) AS Fixed_Cost,
+
+    ROUND(
+        SUM(Contribution_Margin), 2
+    ) AS Contribution_Margin,
+
+    ROUND(
+        SUM(Contribution_Margin) /
+        NULLIF(SUM(Orders), 0),
+        2
+    ) AS Margin_Per_Order
+
+FROM store_night_economics
+
+GROUP BY city
+
+ORDER BY
+    SUM(Contribution_Margin) /
+    NULLIF(SUM(Orders), 0)"
+Q7,Worst City Contribution Margin,-52.14,INR per order,"SELECT
+    city,
+    SUM(Orders) AS Night_Orders,
+
+    ROUND(
+        SUM(Net_Revenue), 2
+    ) AS Net_Revenue,
+
+    ROUND(
+        SUM(Variable_Cost), 2
+    ) AS Variable_Cost,
+
+    ROUND(
+        SUM(Fixed_Cost), 2
+    ) AS Fixed_Cost,
+
+    ROUND(
+        SUM(Contribution_Margin), 2
+    ) AS Contribution_Margin,
+
+    ROUND(
+        SUM(Contribution_Margin) /
+        NULLIF(SUM(Orders), 0),
+        2
+    ) AS Margin_Per_Order
+
+FROM store_night_economics
+
+GROUP BY city
+
+ORDER BY
+    SUM(Contribution_Margin) /
+    NULLIF(SUM(Orders), 0)"
+Q8,Night Customer Repeat Rate,85.72,%,"WITH customer_night_orders AS (
+
+    SELECT
+        customer_id,
+        COUNT(*) AS Night_Orders
+
+    FROM night_orders
+
+    GROUP BY customer_id
+)
+
+SELECT
+    COUNT(*) AS Night_Customers,
+
+    SUM(
+        CASE WHEN Night_Orders >= 2
+        THEN 1 ELSE 0 END
+    ) AS Repeat_Customers,
+
+    SUM(
+        CASE WHEN Night_Orders = 1
+        THEN 1 ELSE 0 END
+    ) AS Single_Order_Customers,
+
+    ROUND(
+        100.0 * SUM(
+            CASE WHEN Night_Orders >= 2
+            THEN 1 ELSE 0 END
+        ) / COUNT(*),
+        2
+    ) AS Repeat_Rate
+
+FROM customer_night_orders"
+Q9,Day Refund Rate,1.81,%,"SELECT
+    hour_band,
+    COUNT(*) AS Orders,
+    ROUND(SUM(gmv), 2) AS GMV,
+    ROUND(SUM(refund_amount), 2) AS Refunds,
+
+    ROUND(
+        100.0 * SUM(refund_amount) /
+        NULLIF(SUM(gmv), 0),
+        2
+    ) AS Refund_Rate
+
+FROM post_launch_orders
+
+GROUP BY hour_band
+
+ORDER BY hour_band"
+Q9,Night Refund Rate,2.72,%,"SELECT
+    hour_band,
+    COUNT(*) AS Orders,
+    ROUND(SUM(gmv), 2) AS GMV,
+    ROUND(SUM(refund_amount), 2) AS Refunds,
+
+    ROUND(
+        100.0 * SUM(refund_amount) /
+        NULLIF(SUM(gmv), 0),
+        2
+    ) AS Refund_Rate
+
+FROM post_launch_orders
+
+GROUP BY hour_band
+
+ORDER BY hour_band"
+Q10,Total Duplicates Removed,3691,Records,"WITH duplicate_counts AS (
+
+    SELECT
+
+        (SELECT COUNT(*) FROM raw_orders) -
+        (SELECT COUNT(*) FROM exact_unique_orders)
+            AS Exact_Duplicates,
+
+        (SELECT COUNT(*) FROM normalized_raw_orders) -
+        (SELECT COUNT(*) FROM canonical_unique_orders)
+            AS Canonical_Duplicates
+)
+
+SELECT
+    Exact_Duplicates,
+    Canonical_Duplicates,
+
+    Exact_Duplicates + Canonical_Duplicates
+        AS Total_Duplicates_Removed
+
+FROM duplicate_counts"
+Q11,Raw UTC Timestamp Records,102224.0,Records,"SELECT
+    COUNT(*) AS Raw_Records,
+
+    SUM(
+        CASE
+            WHEN RIGHT(TRIM(created_at), 1) = 'Z'
+            THEN 1 ELSE 0
+        END
+    ) AS UTC_Records,
+
+    ROUND(
+        100.0 * SUM(
+            CASE
+                WHEN RIGHT(TRIM(created_at), 1) = 'Z'
+                THEN 1 ELSE 0
+            END
+        ) / COUNT(*),
+        2
+    ) AS UTC_Percentage
+
+FROM raw_orders"
+Q12,Control Orders per Assigned User,0.650129,Orders per user,"WITH group_frequency AS (
+
+    SELECT
+
+        MAX(
+            CASE
+                WHEN experiment_group = 'control'
+                THEN Orders_Per_Assigned_User
+            END
+        ) AS Control_Frequency,
+
+        MAX(
+            CASE
+                WHEN experiment_group = 'free_delivery'
+                THEN Orders_Per_Assigned_User
+            END
+        ) AS Free_Delivery_Frequency
+
+    FROM experiment_frequency
+)
+
+SELECT
+    ROUND(Control_Frequency, 6)
+        AS Control_Orders_Per_User,
+
+    ROUND(Free_Delivery_Frequency, 6)
+        AS Free_Delivery_Orders_Per_User,
+
+    ROUND(
+        100.0 * (
+            Free_Delivery_Frequency - Control_Frequency
+        ) / NULLIF(Control_Frequency, 0),
+        2
+    ) AS Percentage_Lift
+
+FROM group_frequency"
+Q12,Free Delivery Orders per Assigned User,0.746706,Orders per user,"WITH group_frequency AS (
+
+    SELECT
+
+        MAX(
+            CASE
+                WHEN experiment_group = 'control'
+                THEN Orders_Per_Assigned_User
+            END
+        ) AS Control_Frequency,
+
+        MAX(
+            CASE
+                WHEN experiment_group = 'free_delivery'
+                THEN Orders_Per_Assigned_User
+            END
+        ) AS Free_Delivery_Frequency
+
+    FROM experiment_frequency
+)
+
+SELECT
+    ROUND(Control_Frequency, 6)
+        AS Control_Orders_Per_User,
+
+    ROUND(Free_Delivery_Frequency, 6)
+        AS Free_Delivery_Orders_Per_User,
+
+    ROUND(
+        100.0 * (
+            Free_Delivery_Frequency - Control_Frequency
+        ) / NULLIF(Control_Frequency, 0),
+        2
+    ) AS Percentage_Lift
+
+FROM group_frequency"
+Q12,Free Delivery Experiment Lift,14.85,%,"WITH group_frequency AS (
+
+    SELECT
+
+        MAX(
+            CASE
+                WHEN experiment_group = 'control'
+                THEN Orders_Per_Assigned_User
+            END
+        ) AS Control_Frequency,
+
+        MAX(
+            CASE
+                WHEN experiment_group = 'free_delivery'
+                THEN Orders_Per_Assigned_User
+            END
+        ) AS Free_Delivery_Frequency
+
+    FROM experiment_frequency
+)
+
+SELECT
+    ROUND(Control_Frequency, 6)
+        AS Control_Orders_Per_User,
+
+    ROUND(Free_Delivery_Frequency, 6)
+        AS Free_Delivery_Orders_Per_User,
+
+    ROUND(
+        100.0 * (
+            Free_Delivery_Frequency - Control_Frequency
+        ) / NULLIF(Control_Frequency, 0),
+        2
+    ) AS Percentage_Lift
+
+FROM group_frequency"
