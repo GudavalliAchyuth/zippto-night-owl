@@ -1,0 +1,15 @@
+pandas
+numpy
+matplotlib
+seaborn
+plotly
+duckdb
+scipy
+statsmodels
+scikit-learn
+streamlit
+pyarrow
+jupyter
+ipykernel
+pytest
+python-dotenv
