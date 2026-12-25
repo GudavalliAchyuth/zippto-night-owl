@@ -1,0 +1,8 @@
+Metric,Role,Desired_Outcome
+Variable Contribution per Assigned User,Primary Financial Metric,Improve Compared with Control
+Orders per Assigned User,Secondary Growth Metric,Maintain or Improve
+Conversion Rate,Secondary Growth Metric,Maintain or Improve
+Repeat Customer Probability,Customer Engagement Metric,Maintain or Improve
+On-Time Delivery Rate,Operational Guardrail,Avoid Material Deterioration
+Refund Rate,Quality Guardrail,Avoid Material Increase
+Post-Promotion Customer Activity,Habit Formation Metric,Sustain Activity After Promotion

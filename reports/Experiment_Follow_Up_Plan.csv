@@ -1,0 +1,5 @@
+Group,Strategy,Delivery_Fee,Purpose
+A,Standard Delivery Fee,INR 25,Control Baseline
+B,Partial Discount,INR 15,Evaluate Demand and Profitability
+C,Smaller Discount,INR 20,Evaluate Lower Subsidy
+D,Conditional Free Delivery,Depends on Basket Value,Evaluate Basket-Based Promotion

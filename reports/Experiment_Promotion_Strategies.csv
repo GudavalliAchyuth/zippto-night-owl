@@ -1,0 +1,7 @@
+Strategy,Expected_Benefit,Main_Risk,Recommendation
+Continue Blanket Free Delivery,Maintains subsidized customer activity,Lower variable contribution,Do Not Expand
+Restore Standard Delivery Fee,Restores delivery fee revenue,Possible reduction in customer demand,Use as Control Baseline
+Test Partial Delivery Fee,Balances affordability and revenue,Unknown customer price sensitivity,Test
+Test Minimum Basket Value,May improve basket contribution,Possible reduction in conversion,Test
+Test Targeted Customer Promotions,May reduce unnecessary subsidies,Targeting may not improve incremental profit,Test
+Test Promotion Withdrawal,Measures behaviour after subsidy removal,Possible reduction in repeat activity,Test
