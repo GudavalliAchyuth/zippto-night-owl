@@ -1,0 +1,10 @@
+Metric,Expected,Actual,Difference,Status
+Post-Launch Orders,173726.0,173726.0,0.0,PASS
+Night Orders,29343.0,29343.0,0.0,PASS
+Store-Nights,896.0,896.0,0.0,PASS
+Total Fixed Cost,2060800.0,2060800.0,0.0,PASS
+Night Contribution - Store Level,-631513.4296,-631513.4296,0.0,PASS
+Night Contribution - City Level,-631513.4296,-631513.4296,0.0,PASS
+Night Contribution - Weekly Level,-631513.4296,-631513.4295999999,1.1641532182693481e-10,PASS
+Night Contribution - Hourly Level,-631513.4296,-631513.4295999999,1.1641532182693481e-10,PASS
+Night Contribution - Sensitivity Baseline,-631513.4296,-631513.4295999999,1.1641532182693481e-10,PASS
