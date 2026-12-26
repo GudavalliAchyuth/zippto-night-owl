@@ -1,0 +1,3 @@
+experiment_group,Assigned_Customers,Percentage,Expected_Customers,Difference
+control,20902,49.766666666666666,21000.0,-98.0
+free_delivery,21098,50.23333333333333,21000.0,98.0

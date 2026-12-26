@@ -1,0 +1,3 @@
+hour_band,Late_Orders,Average_Delay,Median_Delay,Maximum_Delay,Late_Rate
+Day,48247,2.846353141127946,2.0,15.0,33.415983876218114
+Night,5777,2.474467716808032,2.0,12.0,19.687830146883414

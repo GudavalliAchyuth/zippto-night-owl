@@ -1,0 +1,3 @@
+experiment_group,Assigned_Customers,Early_Active_Customers,Late_Active_Customers,Retained_Customers,Late_Only_Customers,Retention_Rate,Sustained_Activity_Rate
+control,20902,3570,3624,2768,856,77.53501400560225,13.242751889771315
+free_delivery,21098,3926,3713,3097,616,78.88436067244015,14.679116503934022

@@ -1,0 +1,3 @@
+experiment_group,Assigned_Customers,Converted_Customers,Night_Orders,Repeat_Customers,Orders_Per_Assigned_User,Orders_Per_Converted_User,Repeat_Rate
+control,20902,4426,13589,3685,0.6501291742416994,3.070266606416629,83.25802078626299
+free_delivery,21098,4542,15754,4002,0.74670584889563,3.468516072214883,88.11096433289299

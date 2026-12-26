@@ -1,0 +1,78 @@
+.block-container {
+    max-width: 1500px;
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+}
+
+[data-testid="stSidebar"] {
+    background-color: #111827;
+}
+
+[data-testid="stMetric"] {
+    background-color: #151F32;
+    border: 1px solid #263247;
+    border-radius: 12px;
+    padding: 18px;
+    min-height: 125px;
+}
+
+[data-testid="stMetricLabel"] {
+    color: #94A3B8;
+}
+
+[data-testid="stMetricValue"] {
+    font-weight: 700;
+}
+
+h1, h2, h3 {
+    letter-spacing: -0.4px;
+}
+
+.dashboard-header {
+    background: linear-gradient(
+        120deg,
+        #151F32,
+        #252B50
+    );
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 20px;
+}
+
+.dashboard-title {
+    font-size: 32px;
+    font-weight: 750;
+    color: #F8FAFC;
+    margin-bottom: 6px;
+}
+
+.dashboard-subtitle {
+    color: #94A3B8;
+    font-size: 15px;
+}
+
+.insight-box {
+    background-color: #151F32;
+    border-left: 4px solid #818CF8;
+    border-radius: 8px;
+    padding: 18px;
+    margin-top: 12px;
+    margin-bottom: 12px;
+}
+
+@media (max-width: 768px) {
+    .block-container {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    .dashboard-title {
+        font-size: 24px;
+    }
+
+    [data-testid="stMetric"] {
+        padding: 12px;
+        min-height: 100px;
+    }
+}

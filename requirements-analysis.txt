@@ -1,0 +1,9 @@
+-r requirements.txt
+matplotlib==3.10.8
+seaborn==0.13.2
+duckdb==2.0.1
+scipy==1.17.0
+statsmodels==0.15.0
+jupyter
+ipykernel
+pytest

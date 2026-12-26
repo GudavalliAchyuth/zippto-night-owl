@@ -1,0 +1,3 @@
+experiment_group,Assigned_Customers,Active_Customers,Total_Orders,Orders_Per_User,GMV_Per_User,Active_Rate
+control,20902,17927,71362.0,3.4141230504257964,1972.910631996938,85.76691225720026
+free_delivery,21098,18317,71893.0,3.40757417764717,1961.779444971087,86.81865579675798

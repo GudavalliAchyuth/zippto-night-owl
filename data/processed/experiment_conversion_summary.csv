@@ -1,0 +1,3 @@
+experiment_group,Assigned_Customers,Converted_Customers,Non_Converted_Customers,Conversion_Rate
+control,20902,4426,16476,21.17500717634676
+free_delivery,21098,4542,16556,21.528106929566786

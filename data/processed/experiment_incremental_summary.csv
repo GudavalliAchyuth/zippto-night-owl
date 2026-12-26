@@ -1,0 +1,14 @@
+Metric,Value
+Assigned Free Delivery Customers,21098.0
+Actual Free Delivery Orders,15754.0
+Expected Orders Without Promotion,13716.425318151372
+Estimated Incremental Orders,2037.5746818486277
+Gross Delivery Fee Subsidy,393850.0
+Expected Counterfactual Delivery Fees,342910.6329537843
+Subsidy per Incremental Order,193.29352858010202
+Expected Variable Contribution,850216.4844148695
+Actual Variable Contribution,586968.5802
+Incremental Variable Contribution,-263247.9042148695
+Contribution Change per Assigned User,-12.477386681906792
+Net Contribution Change per Incremental Order,-129.1966898489497
+Contribution Change Percentage,-30.96245592039306

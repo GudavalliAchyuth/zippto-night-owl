@@ -1,0 +1,11 @@
+<div id="owl">
+  <button id="launcher" aria-label="Ask the data" aria-expanded="false" aria-controls="panel" title="Ask the data · Drag to move">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20.5 14.5a4 4 0 0 1-4 4H10L4 22v-4.4a4 4 0 0 1-1.5-3.1v-8a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"/><path d="M8 12v1m4-5v5m4-3v3"/></svg>
+  </button>
+  <section id="panel" role="dialog" aria-label="Ask the data" hidden>
+    <header><strong>Ask the data</strong><button id="expand" aria-label="Resize chat" title="Resize chat">⛶</button><button id="clear">Clear</button><button id="close" aria-label="Close chat">×</button></header>
+    <div id="status"><span id="provider"></span><label id="choice"><input type="checkbox" id="ai"> Use AI</label><small id="notice"></small></div>
+    <div id="feed" aria-live="polite"></div>
+    <nav id="shortcuts"><button>All 12 questions</button><button>Browse reports</button><button>Help</button></nav><form><input maxlength="600" aria-label="Question" placeholder="Ask about night orders…" autocomplete="off"><button aria-label="Send question">↑</button></form>
+  </section>
+</div>
