@@ -88,3 +88,41 @@ def test_modes(monkeypatch):
     assert gen.configured_model()==local
     monkeypatch.setattr(gen,"setting",lambda name,default="":"gemini" if name=="ZIPPTO_AI" else default)
     assert gen.configured_model().provider=="off"
+
+
+def test_openrouter_key_required(monkeypatch):
+    monkeypatch.setenv("ZIPPTO_AI", "openrouter")
+    monkeypatch.setenv("OPENROUTER_API_KEY", " ")
+    assert gen.configured_model().provider == "off"
+
+
+@pytest.mark.parametrize("status", [200, 429, 401, 503])
+def test_openrouter_chat(monkeypatch, status):
+    monkeypatch.setenv("ZIPPTO_AI", "openrouter")
+    monkeypatch.setenv("OPENROUTER_API_KEY", "fake-secret")
+    model = gen.configured_model()
+    calls = []
+
+    def post(url, **kwargs):
+        calls.append((url, kwargs))
+        response = requests.Response()
+        response.status_code = status
+        data = {"choices": [{"message": {"content": json.dumps(good)}}]}
+        response._content = json.dumps(data if status == 200 else {}).encode()
+        return response
+
+    monkeypatch.setattr(gen.requests, "post", post)
+    result = ask("Q6", model=model)
+    assert len(calls) == 1
+    url, args = calls[0]
+    assert url == "https://openrouter.ai/api/v1/chat/completions"
+    assert args["headers"]["Authorization"] == "Bearer fake-secret"
+    assert args["allow_redirects"] is False
+    assert args["json"]["model"] == "openrouter/free"
+    assert "fake-secret" not in str((model, result, args["json"]))
+    assert result["sql"] == reply("Q6")["sql"]
+    assert result["value"] == reply("Q6")["value"]
+    if status == 200:
+        assert result["ai"] == good["answer"]
+    else:
+        assert "fallback" in result["mode"] and "ai" not in result

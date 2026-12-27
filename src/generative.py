@@ -12,6 +12,7 @@ import streamlit as st
 from src.metrics_chat import csv, normalize, parse_filters
 
 OLLAMA = "http://127.0.0.1:11434"
+OPENROUTER = "https://openrouter.ai/api/v1/chat/completions"
 GEMINI = "https://generativelanguage.googleapis.com/v1beta/models/"
 
 
@@ -25,6 +26,8 @@ class Model:
     def label(self):
         if self.provider == "off":
             return "Analytics only"
+        if self.provider == "openrouter":
+            return "OpenRouter · Free"
         return ("Local · " if self.provider == "ollama" else "Google · ") + self.name
 
 
@@ -57,6 +60,9 @@ def installed(name):
 
 def configured_model():
     provider = setting("ZIPPTO_AI", "auto").lower()
+    if provider == "openrouter":
+        key = setting("OPENROUTER_API_KEY")
+        return Model("openrouter", "openrouter/free", key) if key else Model("off")
     if provider == "gemini":
         key = setting("GEMINI_API_KEY")
         model = setting("ZIPPTO_GEMINI_MODEL", "gemini-3.1-flash-lite")
@@ -85,6 +91,21 @@ def generate(model, system, payload, timeout):
                                    timeout=(1,timeout), allow_redirects=False)
         response.raise_for_status()
         text = response.json()["message"]["content"]
+    elif model.provider == "openrouter" and model.key:
+        # Pin the free router, even when an account has paid credits.
+        request = {
+            "model": "openrouter/free",
+            "messages": [{"role": "system", "content": system},
+                         {"role": "user", "content": body}],
+            "response_format": {"type": "json_object"},
+            "stream": False, "max_tokens": 1024,
+        }
+        response = requests.post(
+            OPENROUTER, headers={"Authorization": "Bearer " + model.key},
+            json=request, timeout=(3, timeout), allow_redirects=False,
+        )
+        response.raise_for_status()
+        text = response.json()["choices"][0]["message"]["content"]
     elif model.provider == "gemini" and model.key:
         request = {
             "system_instruction":{"parts":[{"text":system}]},

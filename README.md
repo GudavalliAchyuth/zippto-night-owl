@@ -6,7 +6,7 @@ Should Zippto keep delivering groceries from midnight to 4 am? Across 29,343 nig
 
 ## Optional generative explanations
 
-[AI setup and live check](AI_Setup.md) · Local Qwen via Ollama is detected automatically. Hosted Gemini requires server-side configuration. The Use AI switch lets visitors choose direct analytics. Generated commentary is labeled separately. Model errors fall back to the existing dashboard engine.
+[AI setup and live check](AI_Setup.md) · Local Qwen via Ollama is detected automatically. Hosted OpenRouter (free models) or Gemini requires server-side configuration. The Use AI switch lets visitors choose direct analytics. Generated commentary is labeled separately. Model errors fall back to the existing dashboard engine.
 
 ## Run the dashboard
 

@@ -7,7 +7,7 @@ def main():
     model = configured_model()
     print("Selected provider:", model.label)
     if model.provider == "off":
-        print("Analytics only. Start Ollama with qwen3:8b installed, or check the Gemini settings.")
+        print("Analytics only. Start Ollama with qwen3:8b installed, or check OpenRouter or Gemini settings.")
         return 1
     result = assist("Q6", None, model, reply)
     if "ai" not in result:

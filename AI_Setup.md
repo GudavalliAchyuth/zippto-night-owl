@@ -21,7 +21,18 @@ With no configuration the app checks the local Ollama model list on 127.0.0.1:11
 
 ## Hosted Streamlit deployment
 
-A public Streamlit server cannot use Ollama on your laptop. For hosted AI, create a key for an eligible free-tier project in [Google AI Studio](https://aistudio.google.com/apikey). Check [pricing and data use](https://ai.google.dev/gemini-api/docs/pricing) and the account’s limits. Free capacity depends on project eligibility and quota. A billing-enabled project may incur charges. The app cannot determine your billing status.
+A public Streamlit server cannot use Ollama on your laptop. For the hosted dashboard, [create a private OpenRouter key](https://openrouter.ai/settings/keys). In Streamlit Community Cloud, open Advanced settings → Secrets and enter these two lines with your own key. Keep the key out of Git, chat and screenshots.
+
+~~~toml
+ZIPPTO_AI = "openrouter"
+OPENROUTER_API_KEY = "replace-with-your-own-key"
+~~~
+
+The server requests only `openrouter/free`. OpenRouter selects an available free model. It and the selected provider receive the prompt and summaries. Model availability, context size and quality vary. Check [request limits](https://openrouter.ai/docs/api/reference/limits). A question can use two requests when the model asks for a recalculation. If the key is missing, the app uses analytics alone. If the request fails, it keeps the computed result. No automatic switch to another service.
+
+## Alternative hosted provider
+
+To use Gemini instead, create a key for an eligible free-tier project in [Google AI Studio](https://aistudio.google.com/apikey). Check [pricing and data use](https://ai.google.dev/gemini-api/docs/pricing) and the account’s limits. Free capacity depends on project eligibility and quota. A billing-enabled project may incur charges. The app cannot determine your billing status.
 
 Set these values in the app's Streamlit Cloud Secrets settings. Replace the placeholder privately. Avoid placing the real key in Git, chat, browser code or screenshots.
 

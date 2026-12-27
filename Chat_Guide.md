@@ -41,7 +41,7 @@ Open the round chat icon on any dashboard page. Drag it to reposition, expand th
 
 ## How it works
 
-The English analytics engine can run independently or with a generative assistant. [AI setup](AI_Setup.md) explains local Ollama, optional hosted Gemini, data use and automatic fallback. The model may request a rephrased analysis and explain the resulting card. It cannot execute generated SQL or code. It can misunderstand unfamiliar phrases or omit a qualifier. Verify the scope, especially for compound requests. Ask shorter questions when in doubt. When an answer is unavailable, browse reports or use the 12 checked queries. No customer identities or private data are required for the app.
+The English analytics engine can run independently or with a generative assistant. [AI setup](AI_Setup.md) explains local Ollama, hosted OpenRouter free models, optional Gemini, data use and automatic fallback. The model may request a rephrased analysis and explain the resulting card. It cannot execute generated SQL or code. It can misunderstand unfamiliar phrases or omit a qualifier. Verify the scope, especially for compound requests. Ask shorter questions when in doubt. When an answer is unavailable, browse reports or use the 12 checked queries. No customer identities or private data are required for the app.
 
 - src/generative.py selects the configured provider, limits the supplied context and validates responses.
 - src/chat.py connects the floating component to the session.

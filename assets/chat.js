@@ -13,6 +13,7 @@ export default function({parentElement, data, setTriggerValue}) {
     find('#notice').textContent=!available ? 'AI offline · dashboard calculations available' :
       !ai.checked ? 'Only dashboard calculations will be used.' :
       local ? 'AI runs on this server via Ollama.' :
+      data.provider==='openrouter' ? 'Question and summaries go to OpenRouter and its model provider. Avoid private details.' :
       'Question and selected summaries go to Google. Avoid private details.'
   }
   ai.onchange=()=>{
