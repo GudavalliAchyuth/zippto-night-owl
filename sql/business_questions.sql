@@ -303,7 +303,7 @@ SELECT
             WHEN RIGHT(TRIM(created_at), 1) = 'Z'
             THEN 1 ELSE 0
         END
-    ) AS UTC_Records,
+    )::BIGINT AS UTC_Records,
 
     ROUND(
         100.0 * SUM(

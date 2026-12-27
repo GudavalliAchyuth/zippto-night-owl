@@ -17,4 +17,4 @@ The revised implementation combines each customer's orders over the chosen weeks
 
 ## Optional generative chat
 
-The original analytics engine builds the data cards. Generative AI can suggest a supported rephrasing and interpret business implications. The screen distinguishes the interpretation from the calculation and displays the rephrased question when used. A rewrite may still misinterpret a filter. Review the selection and source before acting. Automated tests use simulated responses for both providers, including outages and malformed output. Live generation needs a configured model.
+The original analytics engine builds the data cards. Generative AI can suggest a supported rephrasing and interpret business implications. The screen distinguishes the interpretation from the calculation and displays the rephrased question when used. A rewrite may still misinterpret a filter. Review the selection and source before acting. Automated tests use simulated responses for all three providers (OpenRouter, Ollama and Gemini), including outages and malformed output. Live generation needs a configured model.

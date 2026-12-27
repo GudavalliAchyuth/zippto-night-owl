@@ -48,3 +48,16 @@ def test_day():
     assert values['Margin per order']=='₹97.17'
     assert values['On-Time Delivery']=='66.58%'
     assert values['Average Order Value']=='₹575.30'
+
+
+def test_evidence_downloads_and_counts():
+    import pandas as pd
+
+    page = AppTest.from_file(Path("pages/04_Answers_and_Quality.py").resolve(), default_timeout=30).run()
+    assert not page.exception
+    labels = {button.label for button in page.get("download_button")}
+    assert {"Full report · PDF", "CFO memo · PDF", "AI judgment · Markdown"} <= labels
+    answers = pd.read_csv("reports/Answer_Table.csv", dtype=str)
+    assert answers.loc[answers.Question == "Q11", "Answer"].tolist() == ["102224"]
+    assert answers.SQL_Query.str.strip().ne("").all() and answers.SQL_Query.notna().all()
+    assert set(answers.Question) == {f"Q{i}" for i in range(1, 13)}

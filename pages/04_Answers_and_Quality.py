@@ -27,3 +27,17 @@ with tabs[1]:
 with tabs[2]:
     st.caption('Agreement between SQL and Python on the same dataset. Shared assumptions can still affect both.')
     st.dataframe(load_report('SQL_Reconciliation_Report.csv'),hide_index=True)
+
+st.divider()
+st.subheader("Project documents")
+st.caption("These files cover the full study. Page 1 of the report is the CFO memo.")
+documents = [
+    ("Full report · PDF", "Zippto_Report.pdf", "application/pdf"),
+    ("CFO memo · PDF", "CFO_Memo.pdf", "application/pdf"),
+    ("AI judgment · Markdown", "AI_Judgment.md", "text/markdown"),
+]
+for column, (label, filename, mime) in zip(st.columns(3), documents):
+    column.download_button(
+        label, (ROOT / "reports" / filename).read_bytes(),
+        file_name=filename, mime=mime, on_click="ignore", width="stretch",
+    )
