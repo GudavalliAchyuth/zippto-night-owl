@@ -41,11 +41,20 @@ The forecast holds demand at 3,538 orders a week. At current unit economics, the
 
 Use Python 3.12 from the repository root. The app reads the included aggregates, requires no secrets, and works without the raw dataset.
 
+**Windows (PowerShell)**
+
 ~~~powershell
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe -m streamlit run app.py
 ~~~
+**macOS/Linux**
+
+```bash
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m streamlit run app.py
+```
 
 1. On the overview, choose city, hour band, launch weeks and assignment. Choose Night across all cities to reproduce 29,343 orders and 85.72% repeat.
 2. In Night Operations, select a store to see its daily results. Night is fixed on that page.
